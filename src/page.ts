@@ -58,6 +58,8 @@ export function signalsJson(signals: Signal[]) {
 
 /** Erklärtext ohne Urteils-Präfix und ohne Attribution (die steht einmal im Footer). */
 export function explainText(summary: string | null | undefined) {
+  // Nur KI-Erklärungen ("VERDICT (n/100): …") anzeigen; die deterministische Zusammenfassung wiederholt nur die Gründe.
+  if (!/^(AVOID|CAUTION|WATCH)\s*\(\d+\/100\):/.test(String(summary ?? ""))) return "";
   return String(summary ?? "").replace(/^(AVOID|CAUTION|WATCH)\s*(\(\d+\/100\))?:\s*/, "").replace(/\s*Data by Coingecko API\.?\s*$/, "").trim().slice(0, 600);
 }
 

@@ -39,3 +39,7 @@ test("JSON als Text (auch doppelt kodiert) wird repariert", () => {
   expect(n.reasons[0].code).toBe("x"); expect(n.market.liquidityUsd).toBe(7); expect(n.onchain).toBe(null);
   expect(renderLongtailPage([n])).toContain("AVOID");
 });
+
+test("Deterministische Zusammenfassung erzeugt keinen doppelten Erklärkasten", () => {
+  expect(explainText("WATCH: ANSEM (The Black Bull) – risk 12/100. Top 10 accounts hold 59%. Data by Coingecko API.")).toBe("");
+});
