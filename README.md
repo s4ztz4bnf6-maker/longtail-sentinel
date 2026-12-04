@@ -67,7 +67,7 @@ Requirements: [Bun](https://bun.sh) ≥ 1.1 and PostgreSQL.
 ```bash
 cp .env.example .env    # add DATABASE_URL and COINGECKO_API_KEY
 bun install
-bun test                # 14 tests
+bun test                # 15 tests
 bun run start           # http://localhost:3000
 ```
 

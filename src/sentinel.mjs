@@ -243,14 +243,16 @@ export async function runSentinel(sql, env = process.env, { fetchImpl = fetch, n
     try { lists.push(parsePools(await cg(path), src)); }
     catch (e) { summary.errors.push(`${src}:${redact(e.message, cfg.key)}`); if (e.status === 401 || e.status === 403) summary.api = "unauthorized"; }
   }
-  const cands = mergeCandidates(lists);
+  // Walk all candidates by volume; skip tokens assessed in the last hour so every run assesses fresh tokens.
+  const cands = mergeCandidates(lists, 60);
   summary.candidates = cands.length;
+  summary.skippedRecent = 0;
   if (cands.length) await ensureTables(sql);
   for (const c of cands) {
+    if (summary.assessed >= TOKENS_PER_RUN) break;
     try {
-      // Bereits in der letzten Stunde bewertet → überspringen (Kontingent schonen).
       const recent = await sql`SELECT 1 FROM longtail_signals WHERE token=${c.token} AND created_at > now() - interval '1 hour' LIMIT 1`;
-      if (recent.length) continue;
+      if (recent.length) { summary.skippedRecent++; continue; }
       let info = null;
       try { info = parseTokenInfo(await cg(`/onchain/networks/solana/tokens/${encodeURIComponent(c.token)}/info`)); }
       catch (e) { summary.errors.push("info:" + redact(e.message, cfg.key)); }

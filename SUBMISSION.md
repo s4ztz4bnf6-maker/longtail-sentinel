@@ -26,7 +26,7 @@ Long-Tail Sentinel is an agent that does this work continuously:
 The agent runs on its own schedule, researches live CoinGecko data, cross-checks it against a second independent source (the blockchain), makes a decision and acts by publishing machine-readable signals. No human is in the loop.
 
 ## Tech
-Bun + TypeScript/JavaScript · CoinGecko on-chain API (new pools, trending pools, token info) · Solana mainnet RPC (`getAccountInfo`, `getTokenLargestAccounts`) · PostgreSQL · OpenAI-compatible LLM (Groq free tier) · 14 unit tests (parsing, risk rules, key redaction, LLM gating, page rendering).
+Bun + TypeScript/JavaScript · CoinGecko on-chain API (new pools, trending pools, token info) · Solana mainnet RPC (`getAccountInfo`, `getTokenLargestAccounts`) · PostgreSQL · OpenAI-compatible LLM (Groq free tier) · 15 unit tests (parsing, risk rules, key redaction, LLM gating, page rendering).
 
 ## Safety
 Read-only (never signs, holds keys or moves funds). The CoinGecko key comes from the environment only and is stripped from all errors (tested). Rate-limit friendly. "Data by Coingecko API" appears on every page and in the feed. Not financial advice.

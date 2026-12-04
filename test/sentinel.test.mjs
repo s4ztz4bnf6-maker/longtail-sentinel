@@ -99,3 +99,22 @@ test("KI-Erklärung: nur mit LLM-Schlüssel, nur AVOID/CAUTION, höchstens 2 pro
   await ex(ctx("CAUTION")); assert.equal(await ex(ctx("AVOID")), null);
   assert.equal(calls, 2);
 });
+
+test("Rotation: bereits bewertete Token überspringen, bis zu 8 neue pro Lauf", async () => {
+  resetSentinel();
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const mints = Array.from({ length: 14 }, (_, i) => (B58[i] + "x".repeat(43)).replace(/x/g, "A"));
+  const done = new Set(mints.slice(0, 6));
+  const inserted = [];
+  const sql = async (s, ...v) => { const q = s.join("?"); if (q.startsWith("SELECT 1")) return done.has(v[0]) ? [1] : []; if (q.includes("INSERT INTO longtail_signals")) inserted.push(v[0]); return []; };
+  const fetchImpl = async (url, init = {}) => {
+    if (url.includes("coingecko")) {
+      if (url.includes("/info")) return { ok: true, json: async () => ({ data: { attributes: { symbol: "T" } } }) };
+      return { ok: true, json: async () => ({ data: mints.map((m, i) => pool(m, SOL, { volume_usd: { h24: String(1e6 - i) } })) }) };
+    }
+    return { ok: true, json: async () => ({ result: { value: null } }) };
+  };
+  const r = await runSentinel(sql, { COINGECKO_API_KEY: "k" }, { fetchImpl, log: () => {} });
+  assert.equal(r.skippedRecent, 6); assert.equal(r.assessed, 8);
+  assert.deepEqual(inserted, mints.slice(6, 14));
+});
