@@ -9,6 +9,8 @@ Every 15 minutes the agent picks up new and trending Solana pools, researches ea
 
 *Data by Coingecko API.*
 
+**Builder:** [@DJO2IA](https://x.com/DJO2IA) · Superteam Earn: @Djo2IA
+
 ---
 
 ## Why
