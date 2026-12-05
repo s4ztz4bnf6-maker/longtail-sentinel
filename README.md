@@ -1,4 +1,8 @@
+<p><img src="assets/djodjo-ia-logo.png" alt="DJODJO IA LLC" width="72"></p>
+
 # Long-Tail Sentinel
+
+*Built by **DJODJO IA LLC** (DJO²) — The Art of Intelligence.*
 
 **An autonomous AI agent that protects Solana users from the riskiest corner of the market: brand-new, long-tail tokens.**
 
